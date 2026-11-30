@@ -1,0 +1,27 @@
+{
+  "name": "FileFix \u2013 private file converter",
+  "short_name": "FileFix",
+  "description": "Convert, compress and resize images, video and audio in your browser.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#120E24",
+  "theme_color": "#9D7BFF",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

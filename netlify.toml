@@ -1,0 +1,20 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+# Netlify serves HTTPS automatically and redirects HTTP → HTTPS.
+# Security headers (HSTS, CSP, …) come from dist/_headers, generated at build.
+# No SPA catch-all on purpose: every real route is prerendered, so unknown
+# URLs get dist/404.html with a genuine 404 status.
+
+[[redirects]]
+  from = "http://filefix.app/*"
+  to = "https://filefix.app/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.filefix.app/*"
+  to = "https://filefix.app/:splat"
+  status = 301
+  force = true

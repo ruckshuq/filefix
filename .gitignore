@@ -1,0 +1,8 @@
+node_modules
+dist
+.env
+.env.*
+!.env.example
+public/ffmpeg
+*.log
+.DS_Store

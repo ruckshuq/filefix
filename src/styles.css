@@ -1,0 +1,163 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque/wdth.css";
+@import "@fontsource-variable/figtree";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* candy palette – used as fills, always with --color-on-candy text */
+  --color-pink: #ff5da2;
+  --color-cyan: #36d6f5;
+  --color-sun: #ffc93c;
+  --color-grape: #9d7bff;
+  --color-mint: #3be0a0;
+  --color-coral: #ff6b5b;
+  --color-on-candy: #160f2e;
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-hair: var(--hair);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-link: var(--link);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --color-warn: var(--warn);
+
+  --animate-pop: pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-march: march 0.6s linear infinite;
+}
+
+/* light */
+:root {
+  --bg: #fbf8ff;
+  --surface: #ffffff;
+  --surface-2: #f2ecff;
+  --line: #1b1433;
+  --hair: #e1d8f7;
+  --ink: #1b1433;
+  --muted: #554a73;
+  --link: #5b2fd6;
+  --danger: #b0202e;
+  --success: #0a7350;
+  --warn: #8a5a00;
+  --shadow: #1b1433;
+  --focus: #5b2fd6;
+}
+/* dark (default) */
+.dark {
+  --bg: #120e24;
+  --surface: #1c1638;
+  --surface-2: #272050;
+  --line: #43397a;
+  --hair: #2d2559;
+  --ink: #f7f3ff;
+  --muted: #c0b6e2;
+  --link: #c4b0ff;
+  --danger: #ff9488;
+  --success: #6aefbd;
+  --warn: #ffd66e;
+  --shadow: #05030d;
+  --focus: #ffc93c;
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translateY(0.35em) scale(0.6) rotate(-6deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes indet { 0% { transform: translateX(-110%); } 100% { transform: translateX(320%); } }
+@keyframes march { to { stroke-dashoffset: -28; } }
+
+@layer base {
+  html { background: var(--bg); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; min-height: 100dvh; }
+  h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.05; letter-spacing: -0.02em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-sun); color: var(--color-on-candy); }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+  input, select, textarea, button { font: inherit; color: inherit; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .sticker {
+    background: var(--surface);
+    border: 2px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 4px 4px 0 var(--shadow);
+  }
+  .panel {
+    background: var(--surface);
+    border: 2px solid var(--hair);
+    border-radius: 18px;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; padding: 0 1.4rem; border-radius: 999px;
+    font-weight: 700; border: 2px solid var(--line);
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    white-space: nowrap; cursor: pointer; user-select: none;
+  }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary { background: var(--color-grape); color: var(--color-on-candy); box-shadow: 4px 4px 0 var(--shadow); }
+  .btn-primary:not(:disabled):hover { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow); }
+  .btn-primary:not(:disabled):active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--shadow); }
+  .btn-secondary { background: var(--surface); }
+  .btn-secondary:not(:disabled):hover { background: var(--surface-2); }
+  .btn-quiet { border-color: transparent; background: transparent; padding: 0 0.9rem; }
+  .btn-quiet:not(:disabled):hover { background: var(--surface-2); }
+  .btn-sm { min-height: 38px; padding: 0 0.95rem; font-size: 0.92rem; }
+  .icon-btn {
+    display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 14px;
+    border: 2px solid transparent; transition: background-color 0.15s;
+  }
+  .icon-btn:hover { background: var(--surface-2); }
+
+  .field {
+    width: 100%; min-height: 46px; padding: 0.55rem 0.9rem; border-radius: 14px;
+    background: var(--bg); border: 2px solid var(--hair); transition: border-color 0.15s;
+  }
+  .field:hover { border-color: var(--line); }
+  .field:focus { outline: none; border-color: var(--focus); }
+  .field[aria-invalid="true"] { border-color: var(--danger); }
+  .label { display: block; font-weight: 700; font-size: 0.92rem; margin-bottom: 0.4rem; }
+  .hint { font-size: 0.85rem; color: var(--muted); }
+
+  /* segmented chooser */
+  .seg { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .seg button {
+    min-height: 40px; padding: 0 0.9rem; border-radius: 12px; font-weight: 700; font-size: 0.92rem;
+    border: 2px solid var(--hair); background: var(--bg); transition: all 0.12s;
+  }
+  .seg button:hover { border-color: var(--line); }
+  .seg button[aria-pressed="true"] { background: var(--color-sun); color: var(--color-on-candy); border-color: var(--line); box-shadow: 2px 2px 0 var(--shadow); }
+
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.55rem; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 800; letter-spacing: 0.02em; color: var(--color-on-candy);
+  }
+
+  .range { width: 100%; accent-color: var(--color-grape); height: 28px; }
+
+  .prose-ff h2 { font-size: 1.6rem; margin: 2.2rem 0 0.7rem; }
+  .prose-ff h3 { font-size: 1.2rem; margin: 1.6rem 0 0.5rem; }
+  .prose-ff p, .prose-ff li { color: var(--muted); max-width: 70ch; }
+  .prose-ff p + p { margin-top: 0.8rem; }
+  .prose-ff ul { list-style: disc; padding-left: 1.3rem; margin: 0.6rem 0; }
+  .prose-ff li + li { margin-top: 0.3rem; }
+  .prose-ff a { color: var(--link); text-decoration: underline; text-underline-offset: 3px; }
+  .prose-ff strong { color: var(--ink); }
+
+  .dz-border rect { stroke: var(--line); transition: stroke 0.2s; }
+  [data-drag="true"] > .dz-border rect { stroke: var(--color-grape); animation: var(--animate-march); }
+}
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; }
