@@ -64,7 +64,7 @@ export default {
       headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: 'FileFix <noreply@filefix.app>',
-        to: ['hello@filefix.app'],
+        to: ['ruckshuq.contact@gmail.com'],
         reply_to: email,
         subject: `[FileFix] ${topic} – ${name}`,
         text: `${message}\n\n— ${name} <${email}>`,

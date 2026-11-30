@@ -6,7 +6,7 @@ import { openConsent } from '../lib/consent';
 import { analyticsConfigured } from '../lib/analytics';
 
 export const LEGAL_UPDATED = '15 November 2026';
-export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || 'hello@filefix.app');
+export const CONTACT_EMAIL = String(import.meta.env.VITE_CONTACT_EMAIL || 'ruckshuq.contact@gmail.com');
 
 export default function Privacy() {
   const p = STATIC_PAGES.find((x) => x.path === '/privacy')!;
